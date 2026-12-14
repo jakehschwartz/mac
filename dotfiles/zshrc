@@ -58,7 +58,9 @@ export EDITOR=$HOMEBREW_PREFIX/bin/vim
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
-eval $(thefuck --alias)
+
+# Docker CLI completions must be on fpath before compinit
+fpath=(/Users/jakeschwartz/.docker/completions $fpath)
 
 # The following lines were added by compinstall
 zstyle :compinstall filename '~/.zshrc'
@@ -71,16 +73,16 @@ fi
 # End of lines added by compinstall
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"  # This loads nvm
+[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" --no-use  # --no-use skips the ~400ms default switch
+# Put the default Node on PATH without nvm; highest installed match for the alias wins.
+# shortcut: needs a numeric alias like 20 or 20.20.2, so "node" or "lts/*" adds nothing; run `nvm use` then.
+_nvm_default=($NVM_DIR/versions/node/v$(<$NVM_DIR/alias/default)*(N/nOn[1]))
+(( $#_nvm_default )) && path=($_nvm_default/bin $path)
+unset _nvm_default
 [ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 export STARSHIP_CONFIG=~/Dev/dotfiles/starship.toml
 eval "$(starship init zsh)"
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/jakeschwartz/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
 
 # Added by Android CLI installer
 export PATH="$PATH:/Users/macmini/.local/bin"
