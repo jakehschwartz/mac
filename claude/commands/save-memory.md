@@ -78,7 +78,7 @@ understanding. Report what you saved.
 - Intent and rationale ("why") are more valuable than implementation details.
 - Update existing concepts before creating new ones — keep the graph lean.
 - Don't record trivial things. If it's obvious from the code, skip it.
-- Max 3 levels of nesting. Flat is better than deep.
+- Max 2 levels of nesting. Flat is better than deep.
 - Connect concepts — isolated nodes are less useful than a connected graph.
 - Be specific. "Handles auth" is useless. "JWT auth with RS256, validated in
   middleware at src/middleware/auth.ts, refresh tokens in Redis with 7d TTL" is useful.

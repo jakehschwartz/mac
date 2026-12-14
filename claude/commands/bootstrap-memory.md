@@ -31,7 +31,7 @@ names, defaults, file paths, and behavior details — not vague descriptions.
 
 ## Step 4: Create children for important sub-components
 
-For substantial modules, create child concepts for key pieces. Stay max 3 levels
+For substantial modules, create child concepts for key pieces. Stay max 2 levels
 deep. Focus on things a developer would need to know when working in that area.
 
 ## Step 5: Link related concepts

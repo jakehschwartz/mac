@@ -1,137 +1,152 @@
 {
-  "model": "opusplan",
-  "statusLine": {
-    "type": "command",
-    "command": "starship statusline claude-code"
+  "advisorModel" : "opus",
+  "agentPushNotifEnabled" : true,
+  "autoCompactEnabled" : true,
+  "enabledPlugins" : {
+    "cc-plugin-easel@builtin" : false,
+    "cellar@virtuslab-cellar" : true,
+    "databricks@claude-plugins-official" : true,
+    "datadog@claude-plugins-official" : true,
+    "ponytail@ponytail" : true,
+    "posthog@claude-plugins-official" : true,
+    "postman@claude-plugins-official" : true,
+    "sentry-cli@claude-plugins-official" : true,
+    "sentry@claude-plugins-official" : true,
+    "superpowers@claude-plugins-official" : true,
+    "terse@terse" : true,
+    "typesafe@typesafe-ai" : true,
+    "warp@claude-code-warp" : true
   },
-  "hooks": {
-    "Notification": [
+  "extraKnownMarketplaces" : {
+    "claude-code-warp" : {
+      "source" : {
+        "repo" : "warpdotdev/claude-code-warp",
+        "source" : "github"
+      }
+    },
+    "ponytail" : {
+      "source" : {
+        "repo" : "DietrichGebert/ponytail",
+        "source" : "github"
+      }
+    },
+    "terse" : {
+      "source" : {
+        "repo" : "lowenbjer/claude-terse",
+        "source" : "github"
+      }
+    },
+    "typesafe-ai" : {
+      "source" : {
+        "repo" : "typesafe-ai/skills",
+        "source" : "github"
+      }
+    },
+    "virtuslab-cellar" : {
+      "source" : {
+        "repo" : "virtuslab/cellar",
+        "source" : "github"
+      }
+    }
+  },
+  "hooks" : {
+    "Notification" : [
       {
-        "matcher": "idle_prompt",
-        "hooks": [
+        "hooks" : [
           {
-            "type": "command",
-            "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release $CLAUDE_CODE_SESSION_ID --tool claude-code 2>/dev/null || true"
+            "_adrafinil" : true,
+            "command" : "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release $CLAUDE_CODE_SESSION_ID --tool claude-code",
+            "type" : "command"
+          }
+        ],
+        "matcher" : "idle_prompt"
+      }
+    ],
+    "SessionEnd" : [
+      {
+        "hooks" : [
+          {
+            "_adrafinil" : true,
+            "command" : "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release $CLAUDE_CODE_SESSION_ID --tool claude-code",
+            "type" : "command"
           }
         ]
       }
     ],
-    "SessionEnd": [
+    "SessionStart" : [
       {
-        "hooks": [
+        "hooks" : [
           {
-            "type": "command",
-            "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release $CLAUDE_CODE_SESSION_ID --tool claude-code 2>/dev/null || true"
+            "_adrafinil" : true,
+            "command" : "/Applications/Adrafinil.app/Contents/Helpers/adrafinil acquire $CLAUDE_CODE_SESSION_ID --tool claude-code",
+            "type" : "command"
+          }
+        ],
+        "matcher" : "clear"
+      }
+    ],
+    "Stop" : [
+      {
+        "hooks" : [
+          {
+            "_adrafinil" : true,
+            "command" : "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release $CLAUDE_CODE_SESSION_ID --tool claude-code",
+            "type" : "command"
           }
         ]
       }
     ],
-    "SessionStart": [
+    "SubagentStart" : [
       {
-        "matcher": "clear",
-        "hooks": [
+        "hooks" : [
           {
-            "type": "command",
-            "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil acquire $CLAUDE_CODE_SESSION_ID --tool claude-code 2>/dev/null || true"
+            "_adrafinil" : true,
+            "command" : "/Applications/Adrafinil.app/Contents/Helpers/adrafinil acquire --tool claude-code --subagent",
+            "type" : "command"
           }
         ]
       }
     ],
-    "Stop": [
+    "SubagentStop" : [
       {
-        "hooks": [
+        "hooks" : [
           {
-            "type": "command",
-            "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release $CLAUDE_CODE_SESSION_ID --tool claude-code 2>/dev/null || true"
+            "_adrafinil" : true,
+            "command" : "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release --tool claude-code --subagent",
+            "type" : "command"
           }
         ]
       }
     ],
-    "SubagentStart": [
+    "UserPromptSubmit" : [
       {
-        "hooks": [
+        "hooks" : [
           {
-            "type": "command",
-            "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil acquire --tool claude-code --subagent 2>/dev/null || true"
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil release --tool claude-code --subagent 2>/dev/null || true"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Applications/Adrafinil.app/Contents/Helpers/adrafinil acquire $CLAUDE_CODE_SESSION_ID --tool claude-code 2>/dev/null || true"
+            "_adrafinil" : true,
+            "command" : "/Applications/Adrafinil.app/Contents/Helpers/adrafinil acquire $CLAUDE_CODE_SESSION_ID --tool claude-code",
+            "type" : "command"
           }
         ]
       }
     ]
   },
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": true,
-    "posthog@claude-plugins-official": true,
-    "sentry@claude-plugins-official": true,
-    "sentry-cli@claude-plugins-official": true,
-    "typesafe@typesafe-ai": true,
-    "warp@claude-code-warp": true,
-    "databricks@claude-plugins-official": true,
-    "ponytail@ponytail": true,
-    "datadog@claude-plugins-official": true,
-    "cellar@virtuslab-cellar": true,
-    "linear@anthropic-plugin-directory": true,
-    "terse@terse": true
-  },
-  "extraKnownMarketplaces": {
-    "claude-code-warp": {
-      "source": {
-        "source": "github",
-        "repo": "warpdotdev/claude-code-warp"
-      }
+  "inputNeededNotifEnabled" : true,
+  "model" : "opus",
+  "modelSettings" : {
+    "claude-opus-5-5" : {
+      "effortLevel" : "medium"
     },
-    "typesafe-ai": {
-      "source": {
-        "source": "github",
-        "repo": "typesafe-ai/skills"
-      }
+    "claude-sonnet-5" : {
+      "effortLevel" : "high"
     },
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    },
-    "virtuslab-cellar": {
-      "source": {
-        "source": "github",
-        "repo": "virtuslab/cellar"
-      }
-    },
-    "terse": {
-      "source": {
-        "source": "github",
-        "repo": "lowenbjer/claude-terse"
-      }
+    "claude-sonnet-5-5" : {
+      "effortLevel" : "medium"
     }
   },
-  "modelSettings": {
-    "claude-sonnet-5": {
-      "effortLevel": "high"
-    }
+  "statusLine" : {
+    "command" : "starship statusline claude-code",
+    "type" : "command"
   },
-  "tui": "fullscreen",
-  "inputNeededNotifEnabled": true,
-  "autoCompactEnabled": true,
-  "terminalProgressBarEnabled": true,
-  "agentPushNotifEnabled": true
+  "terminalProgressBarEnabled" : true,
+  "tui" : "fullscreen"
 }

@@ -1,1 +1,0 @@
-../../../../zignal-repos/scala-style-guide/README.md

@@ -4,5 +4,6 @@
 .bsp
 .claude/worktrees/
 .megamemory/
+.idea/
 
 **/.claude/settings.local.json
