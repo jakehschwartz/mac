@@ -56,3 +56,10 @@ for f in CLAUDE.md settings.json commands hooks rules aws-login.sh ponytail-stat
   [ -e ~/.claude/$f ] && [ ! -L ~/.claude/$f ] && mv ~/.claude/$f ~/.claude/$f.bak
   ln -sfn $PWD/claude/$f ~/.claude/$f
 done
+# Per-skill links so installer-managed skills in ~/.claude/skills stay out of git
+mkdir -p ~/.claude/skills
+for s in claude/skills/*/; do
+  s=$(basename $s)
+  [ -e ~/.claude/skills/$s ] && [ ! -L ~/.claude/skills/$s ] && mv ~/.claude/skills/$s ~/.claude/skills/$s.bak
+  ln -sfn $PWD/claude/skills/$s ~/.claude/skills/$s
+done

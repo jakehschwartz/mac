@@ -20,7 +20,7 @@ You have access to a project knowledge graph via the `megamemory` MCP server and
 
 **Workflow: understand → work → update**
 
-1. **Session start:** call `megamemory:list_roots` before you begin work.
+1. **Session start:** when the `megamemory` server is connected, call `megamemory:list_roots` before you begin work. When it is not connected, skip steps 1 to 3.
 2. **Before each task:** call `megamemory:understand` before reading source files for project understanding.
 3. **After each task:** if the task changed or revealed codebase or architecture knowledge, call `megamemory:create_concept`, `megamemory:update_concept` or `megamemory:link` for it. Skip this for tasks that only touched workflow or tooling.
 
