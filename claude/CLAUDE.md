@@ -2,7 +2,7 @@
 
 ## Working Style
 
-When starting a task, minimize exploration time. If you've read more than 10 files without producing any code changes, pause and ask the user for direction or start implementing with what you know.
+When starting an implementation task, minimize exploration time. If you've read more than 10 files without producing any code changes, start implementing with what you know, or ask the user for direction if a decision blocks you. This limit does not apply to investigations, reviews, audits, or questions.
 
 ## Implementation Guidelines
 

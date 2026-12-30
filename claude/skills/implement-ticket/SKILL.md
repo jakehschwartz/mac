@@ -34,18 +34,18 @@ The user gives a ticket key (e.g. `ZEN-3049`). If they only paste a description,
 ## 5. Ponytail review
 Run the `ponytail:ponytail-review` skill on the uncommitted diff (`git add -N` new files first). Fix each valid finding, and note any you reject with a one-line reason. If anything changed, re-run the tests and redo the cleanup from step 4.6. Don't ask in chat.
 
-## 6. Code review (before any commit)
-Do not commit, push, or open a PR until a review round comes back empty.
+## 6. Commit, push, PR
+The council review reads the PR on GitHub, so the PR comes first.
 
-1. `git add -N` any new files, then run the `code-review` skill at `medium` on the uncommitted diff.
-2. Fix each valid finding. Note any you reject with a one-line reason.
-3. If anything changed, re-run the tests, redo the cleanup from step 4.6, and review again.
-4. A round with no valid findings counts as approval: go to step 7.
-
-## 7. Commit, push, PR (only after an empty review round)
 - Commit with message `<KEY>: <ticket summary>`, ending with the attribution lines from the session's system-reminder if one is present.
 - `git push -u origin <KEY>`.
 - `gh pr create` against the branch you cut from, title `<KEY>: <ticket summary>`, body with a short summary and the Jira link `https://politear.atlassian.net/browse/<KEY>`.
+
+## 7. Council review
+1. Run the `council-review` skill on each PR, with the ticket text from step 1 as `--ticket`. Run it in the background. Do not post the review to the PR unless the user asks.
+2. Fix each valid finding. Note any you reject with a one-line reason.
+3. If anything changed, re-run the tests, redo the cleanup from step 4.6, commit, push, and review that PR again.
+4. A round with no valid findings counts as approval: go to step 8.
 
 ## 8. Wrap up
 - Update megamemory with relevant findings: `record` new or changed concepts, with file paths, parameter names and defaults, and the rationale. Link them to existing concepts.

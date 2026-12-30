@@ -91,3 +91,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 # bun completions
 [ -s "/Users/jakeschwartz/.bun/_bun" ] && source "/Users/jakeschwartz/.bun/_bun"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/jakeschwartz/.local/bin:$PATH"
